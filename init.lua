@@ -104,6 +104,7 @@ vim.pack.add {
 	"https://github.com/scottmckendry/cyberdream.nvim.git",
 	"https://github.com/NMAC427/guess-indent.nvim.git",
 	"https://github.com/karb94/neoscroll.nvim.git",
+	"https://github.com/chrisgrieser/nvim-spider.git",
 	"https://github.com/willothy/flatten.nvim.git",
 	"https://github.com/nvim-mini/mini.bufremove.git",
 	"https://github.com/aaronik/treewalker.nvim.git",
@@ -182,6 +183,15 @@ require("neoscroll").setup {
 	duration_multiplier = 0.5,
 	easing = "sine",
 }
+
+for _, key in ipairs { "w", "e", "b", "ge" } do
+	map(
+		{ "n", "o", "x" },
+		key,
+		[[<cmd>lua require('spider').motion(']] .. key .. [[')<cr>]]
+	)
+end
+
 require("flatten").setup {}
 
 --
@@ -446,7 +456,7 @@ require("gitsigns").setup {
 }
 
 require("diffview").setup {
-	use_icons = false
+	use_icons = false,
 }
 
 local neogit = require "neogit"
