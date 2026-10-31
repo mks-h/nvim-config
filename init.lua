@@ -133,9 +133,11 @@ vim.pack.add {
 	--
 	"https://github.com/mfussenegger/nvim-dap.git",
 	"https://github.com/jay-babu/mason-nvim-dap.nvim.git",
+	"https://codeberg.org/mfussenegger/nvim-dap-python.git",
 	--
 	"https://github.com/nvim-neotest/neotest.git",
 	"https://github.com/marilari88/neotest-vitest.git",
+	"https://github.com/nvim-neotest/neotest-python.git",
 	--
 	{
 		src = vim.fn.expand "~/Projects/Personal/execute-command.nvim",
@@ -570,7 +572,9 @@ end, { desc = "Resume last picker in FZF" })
 
 --
 
-require("mason-nvim-dap").setup()
+require("mason-nvim-dap").setup {
+	ensure_installed = { "python" },
+}
 
 local dap = require "dap"
 local vscode = require "dap.ext.vscode"
@@ -655,6 +659,8 @@ for _, lang in ipairs {
 	}
 end
 
+require("dap-python").setup "debugpy-adapter"
+
 ---@diagnostic disable-next-line: duplicate-set-field
 vscode.json_decode = function (str)
 	local plenary = require "plenary.json"
@@ -711,6 +717,14 @@ neotest.setup {
 	adapters = {
 		require "rustaceanvim.neotest",
 		require "neotest-vitest",
+		require "neotest-python" {
+			runner = "unittest",
+			is_test_file = function (path)
+				return path:match "test%.py$" ~= nil
+					or path:match "test_.*%.py$" ~= nil
+					or path:match ".*_test%.py$" ~= nil
+			end,
+		},
 	},
 	status = {
 		enabled = true,
