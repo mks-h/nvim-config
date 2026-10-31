@@ -688,9 +688,6 @@ end, { desc = "Debugger: Step out" })
 map("n", "<localleader>b", function ()
 	dap.toggle_breakpoint()
 end, { desc = "Debugger: Toggle breakpoint" })
-map("n", "<localleader>B", function ()
-	dap.set_breakpoint()
-end, { desc = "Debugger: Set breakpoint" })
 map("n", "<leader>wd", function ()
 	dap.repl.open()
 end, { desc = "Debugger: Open REPL window" })
@@ -756,11 +753,7 @@ map("n", "<leader>td", function ()
 	neotest.run.run { suite = true, strategy = "dap" }
 end, { desc = "Debug the entire test suite" })
 
-map("n", "<leader><C-W><C-T>", function ()
-	neotest.summary.toggle()
-end, { desc = "Toggle tests summary window" })
-
-map("n", "<leader><C-W>t", function ()
+map("n", "<leader><C-T>", function ()
 	neotest.summary.toggle()
 end, { desc = "Toggle tests summary window" })
 
